@@ -1,0 +1,9 @@
+function p=woundRotorParameters
+% Nominal teaching motor, not an identified hardware model.
+% 175 W at 1500 rpm and 1.3 A (208 V line) constrain Xm and Rr.
+% Rs, leakage, inertia and friction are explicit modeling assumptions.
+p=struct('Rs',15.8,'Xls',5,'Rr',23.2547140656,'Xlr',5, ...
+    'Xm',97.6476576994,'turnsRatio',2,'frequency',60,'polePairs',2, ...
+    'inertia',.002,'viscous',.0005,'brakePeakRPM',1500, ...
+    'NmPerLbfIn',.1129848290276167,'ratedLineVoltage',208,'ratedVA',400,'X0',4);
+end
