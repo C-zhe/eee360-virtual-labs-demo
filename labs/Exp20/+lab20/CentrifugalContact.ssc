@@ -1,0 +1,61 @@
+component CentrifugalContact
+% CentrifugalContact
+% Speed-operated contact with mechanical hysteresis.
+nodes
+    p = foundation.electrical.electrical; % +:left
+    n = foundation.electrical.electrical; % -:right
+    R = foundation.mechanical.rotational.rotational; % R:left
+    C = foundation.mechanical.rotational.rotational; % C:right
+end
+parameters
+    openSpeed = {1350,'rpm'};
+    closeSpeed = {1170,'rpm'};
+    closedResistance = {0.005,'Ohm'};
+    openConductance = {1e-6,'1/Ohm'};
+    gapVoltage = {400,'V'};
+    gapResistance = {10,'Ohm'};
+end
+outputs
+    closed = {1,'1'}; % closed:right
+end
+variables
+    i = {0,'A'};
+    v = {0,'V'};
+    w = {0,'rad/s'};
+end
+branches
+    i : p.i -> n.i;
+end
+equations
+    v == p.v-n.v;
+    w == R.w-C.w;
+    assert(openSpeed>closeSpeed && closeSpeed>0);
+    assert(closedResistance>0 && openConductance>0);
+    assert(gapVoltage>0 && gapResistance>0);
+end
+modecharts(ExternalAccess=observe)
+    contact = modechart
+        modes
+            mode CLOSED
+                equations
+                    v == closedResistance*i;
+                    closed == 1;
+                end
+            end
+            mode OPEN
+                equations
+                    % Passive piecewise-linear gap breakdown during inductive
+                    % interruption. Below the knee only leakage remains.
+                    i == openConductance*v + (max(v-gapVoltage,{0,'V'}) ...
+                         + min(v+gapVoltage,{0,'V'}))/gapResistance;
+                    closed == 0;
+                end
+            end
+        end
+        transitions
+            CLOSED -> OPEN : abs(w)>=openSpeed
+            OPEN -> CLOSED : abs(w)<=closeSpeed
+        end
+    end
+end
+end

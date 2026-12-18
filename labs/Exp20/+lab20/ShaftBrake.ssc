@@ -1,0 +1,24 @@
+component ShaftBrake
+% ShaftBrake
+% Passive shaft load, opposing either direction of rotation.
+nodes
+    R = foundation.mechanical.rotational.rotational; % R:left
+    C = foundation.mechanical.rotational.rotational; % C:right
+end
+parameters
+    loadTorque = {0,'N*m'};
+    transitionSpeed = {10,'rpm'};
+end
+variables
+    torque = {0,'N*m'};
+    speed = {0,'rad/s'};
+end
+branches
+    torque : R.t -> C.t;
+end
+equations
+    speed == R.w-C.w;
+    torque == loadTorque*tanh(speed/transitionSpeed);
+    assert(loadTorque>=0 && transitionSpeed>0);
+end
+end

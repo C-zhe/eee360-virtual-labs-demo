@@ -1,6 +1,6 @@
 # EEE 360 Virtual Labs
 
-Explore 19 virtual labs for Arizona State University’s EEE 360 course. This public demo includes MATLAB apps, Simulink models, and visual guides. Course manuals, assignments, and answer keys are excluded.
+Explore 20 virtual labs for Arizona State University’s EEE 360 course. This public demo includes MATLAB apps, Simulink models, and visual guides. Course manuals, assignments, and answer keys are excluded.
 
 [Electric motors](#electric-motors) · [What the motor labs cover](#what-the-motor-labs-cover) · [Run a lab](#run-a-lab)
 
@@ -38,6 +38,7 @@ Open a lab title for its MATLAB files. The first GIF illustrates the operating p
 | [17 · Wound-Rotor Induction Motor – Part II](labs/Exp17) | [GIF · 20 s](media/concepts/Lab17_Wound_Rotor_Induction_Motor_Part_II.gif) | [GIF · 46.13 s](media/Lab17_Wound_Rotor_Induction_Motor_Part_II.gif) | [PNG](media/Lab17_Wound_Rotor_Induction_Motor_Part_II.png) |
 | [18 · Wound-Rotor Induction Motor – Part III](labs/Exp18) | [GIF · 20 s](media/concepts/Lab18_Wound_Rotor_Induction_Motor_Part_III.gif) | [GIF · 58.12 s](media/Lab18_Wound_Rotor_Induction_Motor_Part_III.gif) | [PNG](media/Lab18_Wound_Rotor_Induction_Motor_Part_III.png) |
 | [19 · Split-Phase Induction Motor – Part I](labs/Exp19) | [GIF · 25 s](media/concepts/Lab19_Split_Phase_Induction_Motor_Part_I.gif) | [GIF · 39.67 s](media/Lab19_Split_Phase_Induction_Motor_Part_I.gif) | [PNG](media/Lab19_Split_Phase_Induction_Motor_Part_I.png) |
+| [20 · Split-Phase Induction Motor – Part II](labs/Exp20) | [GIF · 20 s](media/concepts/Lab20_Split_Phase_Induction_Motor_Part_II.gif) | [GIF · 47.72 s](media/Lab20_Split_Phase_Induction_Motor_Part_II.gif) | [PNG](media/Lab20_Split_Phase_Induction_Motor_Part_II.png) |
 
 ## What the motor labs cover
 
@@ -69,6 +70,10 @@ This lab helps students understand why adding resistance to the rotor circuit sl
 
 This lab helps students understand how a split-phase motor develops starting torque when its main and auxiliary winding currents peak at different times. Students examine the centrifugal switch and use DC voltage and current measurements to compare the resistances of the two windings.
 
+**Lab 20 · Split-Phase Induction Motor – Part II**
+
+This lab helps students understand how a centrifugal switch disconnects the auxiliary winding as a split-phase motor speeds up. Students compare starting times and running speeds at 100 V and 80 V, then move the switch to the common supply lead and measure the rotor speed when the switch recloses.
+
 ## How a lab is built
 
 - **`.mlapp` (MATLAB App Designer):** The student-facing app, where students wire component terminals, change settings, run the exercise, and view measurements.
@@ -85,3 +90,5 @@ For example, connecting A to B and B to C makes the same electrical node as conn
 Use MATLAB R2025b with Simulink, Simscape, and Simscape Electrical. Keep the folder layout intact. Set MATLAB's current folder to the chosen lab or procedure folder, open its `.mlapp` in App Designer, and select **Run**. Some labs may require additional toolbox features.
 
 For [Lab 19](labs/Exp19), set the MATLAB current folder to `labs/Exp19`. Run `openLab19(1)` to inspect the motor or `openLab19(2)` to measure winding resistance. Keep the `+lab19` folder inside `proc2`.
+
+For [Lab 20](labs/Exp20), set the MATLAB current folder to `labs/Exp20`. Run `openLab20(1)` to compare starts at 100 V and 80 V or `openLab20(2)` to measure the speed at which the switch recloses. Keep `+lab20` in the same folder as `openLab20.m`.
